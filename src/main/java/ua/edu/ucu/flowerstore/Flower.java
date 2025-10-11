@@ -14,8 +14,8 @@ public class Flower {
     private double price;
     @Getter
     private FlowerType flowerType;
-    private double DEFAULT_SEPAL_LENGTH = 10.0;
-    private double DEFAULT_PRICE = 10.0;
+    private static final double DEFAULT_SEPAL_LENGTH = 10.0;
+    private static final double DEFAULT_PRICE = 10.0;
 
     public String getColor() {
         return color.toString();

@@ -7,6 +7,12 @@ public class FlowerSpec {
     private String color;
     private FlowerType flowerType;
 
+    public FlowerSpec(Flower other) {
+        this.sepalLength = other.getSepalLength();
+        this.color = other.getColor();
+        this.flowerType = other.getFlowerType();
+    }
+
     public FlowerSpec(double length, String color, FlowerType type) {
         this.sepalLength = length;
         this.color = color;
@@ -19,18 +25,14 @@ public class FlowerSpec {
         this.flowerType = type;
     }
 
-    public FlowerSpec(Flower other) {
-        this.sepalLength = other.getSepalLength();
-        this.color = other.getColor();
-        this.flowerType = other.getFlowerType();
-    }
-
     public boolean equals(Object obj) {
-        if (this == obj)
+        if (this == obj) {
             return true;
+        }
 
-        if (!(obj instanceof FlowerSpec other))
+        if (!(obj instanceof FlowerSpec other)) {
             return false;
+        }
 
         return Double.compare(this.sepalLength, other.sepalLength) == 0
                 && this.color.equals(other.color)
@@ -38,7 +40,6 @@ public class FlowerSpec {
     }
 
     public int hashCode() {
-        System.out.println("asdf");
         return Objects.hash(sepalLength, color, flowerType);
     }
 }

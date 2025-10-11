@@ -26,11 +26,18 @@ public class FlowerBucket {
             }
         }
 
-
         return false;
     }
 
-    public boolean equals(FlowerBucket other) {
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+
+        if (!(obj instanceof FlowerBucket other)) {
+            return false;
+        }
+
         return flowerPacks.equals(other.flowerPacks);
     }
 }
