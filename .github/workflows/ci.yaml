@@ -2,9 +2,9 @@ name: Java CI
 
 on:
   push:
-    branches: [master, main]
+    branches: [main]
   pull_request:
-    branches: [master, main]
+    branches: [main]
 
 jobs:
   build:
@@ -20,7 +20,7 @@ jobs:
       - name: Lint Code Base
         uses:  super-linter/super-linter@v8.2.0
         env:
-          DEFAULT_BRANCH: master
+          DEFAULT_BRANCH: main
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           JAVA_FILE_NAME: checkstyle.xml
       - name: Test with Maven
