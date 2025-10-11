@@ -1,4 +1,9 @@
 package ua.edu.ucu.flowerstore;
-public class Tulip {
-    
+
+public class Tulip extends Flower {
+    public Tulip() {
+        super();
+        setFlowerType(FlowerType.TULIP);
+        setColor(FlowerColor.RED);
+    }
 }
