@@ -17,10 +17,6 @@ public class Flower {
     @Getter
     private FlowerType flowerType;
 
-    public String getColor() {
-        return color.toString();
-    }
-
     public Flower() {
         sepalLength = DEFAULT_SEPAL_LENGTH;
         color = FlowerColor.WHITE;
@@ -33,6 +29,10 @@ public class Flower {
         color = flower.color;
         price = flower.price;
         flowerType = flower.flowerType;
+    }
+
+    public String getColor() {
+        return color.toString();
     }
 
     public FlowerSpec getFlowerSpec() {
