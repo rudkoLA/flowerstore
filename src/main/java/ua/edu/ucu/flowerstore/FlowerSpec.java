@@ -1,14 +1,22 @@
 package ua.edu.ucu.flowerstore;
 
+import java.util.Objects;
+
 public class FlowerSpec {
     private double sepalLength;
     private String color;
     private FlowerType flowerType;
 
-    public FlowerSpec(double sepalLength, FlowerColor color, FlowerType flowerType) {
-        this.sepalLength = sepalLength;
+    public FlowerSpec(double length, String color, FlowerType type) {
+        this.sepalLength = length;
+        this.color = color;
+        this.flowerType = type;
+    }
+
+    public FlowerSpec(double length, FlowerColor color, FlowerType type) {
+        this.sepalLength = length;
         this.color = color.toString();
-        this.flowerType = flowerType;
+        this.flowerType = type;
     }
 
     public FlowerSpec(Flower other) {
@@ -17,12 +25,20 @@ public class FlowerSpec {
         this.flowerType = other.getFlowerType();
     }
 
-    public boolean equals(FlowerSpec other) {
-        if (other == null) {
+    public boolean equals(Object obj) {
+        if (this == obj)
+            return true;
+
+        if (!(obj instanceof FlowerSpec other))
             return false;
-        }
+
         return Double.compare(this.sepalLength, other.sepalLength) == 0
-                && this.color == other.color
+                && this.color.equals(other.color)
                 && this.flowerType == other.flowerType;
+    }
+
+    public int hashCode() {
+        System.out.println("asdf");
+        return Objects.hash(sepalLength, color, flowerType);
     }
 }

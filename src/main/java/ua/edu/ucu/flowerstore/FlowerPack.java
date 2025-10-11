@@ -1,5 +1,8 @@
 package ua.edu.ucu.flowerstore;
 
+import lombok.Getter;
+
+@Getter
 public class FlowerPack {
     private Flower flower;
     private int amount;
@@ -7,7 +10,7 @@ public class FlowerPack {
     public FlowerPack(Flower flower, int amount) {
         this.flower = new Flower(flower);
         if (amount < 0) {
-            throw new IllegalArgumentException("Amount of flowers cannot be negative");
+            throw new IllegalArgumentException("Amount cannot be negative");
         }
         this.amount = amount;
 
@@ -18,7 +21,7 @@ public class FlowerPack {
     }
 
     public boolean contains(FlowerSpec spec) {
-        return this.flower.getFlowerSpec() == spec;
+        return this.flower.getFlowerSpec().equals(spec);
     }
 
 }

@@ -14,6 +14,8 @@ public class Flower {
     private double price;
     @Getter
     private FlowerType flowerType;
+    private double DEFAULT_SEPAL_LENGTH = 10.0;
+    private double DEFAULT_PRICE = 10.0;
 
     public String getColor() {
         return color.toString();
@@ -27,9 +29,9 @@ public class Flower {
     }
 
     public Flower() {
-        sepalLength = 0;
+        sepalLength = DEFAULT_SEPAL_LENGTH;
         color = FlowerColor.WHITE;
-        price = 0;
+        price = DEFAULT_PRICE;
         flowerType = FlowerType.CHAMOMILE;
     }
 

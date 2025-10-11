@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class FlowerBucket {
-    private List<FlowerPack> flowerPacks = new ArrayList<FlowerPack>();;
+    private List<FlowerPack> flowerPacks = new ArrayList<FlowerPack>();
 
     public void add(FlowerPack flowerPack) {
         flowerPacks.add(flowerPack);
@@ -26,6 +26,11 @@ public class FlowerBucket {
             }
         }
 
+
         return false;
+    }
+
+    public boolean equals(FlowerBucket other) {
+        return flowerPacks.equals(other.flowerPacks);
     }
 }
