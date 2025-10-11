@@ -39,6 +39,6 @@ public class StoreTest {
         flowerStore.addBucket(fBucket);
         List<FlowerBucket> result = flowerStore.search(rose.getFlowerSpec());
         Assertions.assertEquals(result.size(), 1);
-        Assertions.assertEquals(fBucket, flowerStore.search(rose.getFlowerSpec()).get(0));
+        Assertions.assertEquals(fBucket, result.get(0));
     }
 }

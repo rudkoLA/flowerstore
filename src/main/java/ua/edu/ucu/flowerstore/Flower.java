@@ -7,6 +7,8 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 public class Flower {
+    private static final double DEFAULT_SEPAL_LENGTH = 10.0;
+    private static final double DEFAULT_PRICE = 10.0;
     @Getter
     private double sepalLength;
     private FlowerColor color;
@@ -14,18 +16,9 @@ public class Flower {
     private double price;
     @Getter
     private FlowerType flowerType;
-    private static final double DEFAULT_SEPAL_LENGTH = 10.0;
-    private static final double DEFAULT_PRICE = 10.0;
 
     public String getColor() {
         return color.toString();
-    }
-
-    public Flower(Flower flower) {
-        sepalLength = flower.sepalLength;
-        color = flower.color;
-        price = flower.price;
-        flowerType = flower.flowerType;
     }
 
     public Flower() {
@@ -33,6 +26,13 @@ public class Flower {
         color = FlowerColor.WHITE;
         price = DEFAULT_PRICE;
         flowerType = FlowerType.CHAMOMILE;
+    }
+
+    public Flower(Flower flower) {
+        sepalLength = flower.sepalLength;
+        color = flower.color;
+        price = flower.price;
+        flowerType = flower.flowerType;
     }
 
     public FlowerSpec getFlowerSpec() {
